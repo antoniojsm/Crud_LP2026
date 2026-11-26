@@ -3,19 +3,17 @@ from services.create import cadastrar
 from services.read import displayProd
 from services.delete import delete 
 from services.update import update
+from menu.exibicao import menu
 
 # Exibição de menu no terminal
-def menu():
-    titulo = "Controle de Estoque"
-    center = int((50-len(titulo))/2)
-
-    print(f"{"="*50}\n{" "*center}{titulo}\n{"="*50}")
+def inicio():
+    menu("Controle de Estoque", "")
     print(f"\n[1] Cadastrar\n[2] Atualizar produto\n[3] Exibir produto\n[4] Excluir produto\n[5] Encerrar")
 
 initDatabase() #inicialização do banco de dados
 
 while True:
-    menu() #chamada do menu
+    inicio() #chamada do menu
 
     #validação do input do usuario
     while True:
@@ -28,6 +26,8 @@ while True:
 
     match(opc):
         case 1: # cadastrar
+            menu("Cadastrar produto", "Cadastre produtos no sistema, todos os campos são obrigatorios!")
+
             produto = {"nome": str, "fabricante": str, "estoque": int, "valor": float}
 
             # passa pelos itens para realizar o input com tipo correto
@@ -43,6 +43,8 @@ while True:
             cadastrar(produto)       
 
         case 2: # Atualizar produto
+            menu("Atualizar produtos", "")
+
             displayProd() # mostra lista de itens cadastrados
 
             update_id = int(input("\nQual produto deseja alterar > "))
@@ -80,6 +82,8 @@ while True:
             print("\n>> Produto atualizado com sucesso!")
 
         case 3: # Exibir produto
+            menu("Listagem de Produtos", "")
+
             displayProd() # mostra lista de itens cadastrados
 
             while True:
@@ -89,6 +93,8 @@ while True:
                     break
 
         case 4: # Excluir produto
+            menu("Excluir produtos", "")
+
             displayProd() # mostra lista de itens cadastrados
 
             prod_id = int(input("\nInsira o ID do produto a ser excluido > "))
