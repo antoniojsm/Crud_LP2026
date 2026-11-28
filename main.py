@@ -36,12 +36,32 @@ while True:
             # passa pelos itens para realizar o input com tipo correto
             for chave, tipo in produto.items():
                 if tipo is float:
-                    entrada = input("Insira o valor: ")
-                    produto[chave] = float(entrada.replace(",", "."))
+                    while(True):
+                        entrada = input("Insira o valor: ")
+
+                        try:
+                            produto[chave] = float(entrada.replace(",", "."))
+                            break
+                        except ValueError:
+                            print(">> [ERRO] Insira um valor valido!")
+
                 elif tipo is int:
-                    produto[chave] = int(input("Quant. Estoque > "))
+                    while(True):                        
+                        entrada = input("Quant. Estoque > ")
+                        try:
+                            produto[chave] = int(entrada)
+                            break
+                        except ValueError:
+                            print(">> [ERRO] Insira um valor valido!")
+
                 else:
-                    produto[chave] = input(f"Insira o {chave} > ")
+                    while(True):
+                        produto[chave] = input(f"Insira o {chave} > ")
+
+                        if produto[chave] != "":
+                            break
+                        else:
+                            print(">> [ERRO] Insira um valor valido!")
 
             cadastrar(produto)       
 
