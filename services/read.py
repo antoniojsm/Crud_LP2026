@@ -1,7 +1,10 @@
 import sqlite3
+
+caminho = "./db/database.db"
+
 def read():    
     #caminho banco de dados
-    conect = sqlite3.connect("./db/database.db")
+    conect = sqlite3.connect(caminho)
     cursor = conect.cursor()
     # consulta sql para exibir todos os produtos
     cursor.execute("SELECT * FROM produtos")
@@ -21,3 +24,17 @@ def displayProd():
         #caso a lista de produtos não esteja vazia, exibe os produtos cadastrados
         for produto in produtos:
             print(f"ID: {produto[0]} | Nome: {produto[1]} | Fabricante: {produto[2]} | Estoque: {produto[3]} | Valor: R${produto[4]:.2f}")
+
+def displayID(id:int):
+    conect = sqlite3.connect(caminho)
+    cursor = conect.cursor()
+
+    query = f"""
+        SELECT * FROM produtos WHERE id = {id}
+    """
+
+    cursor.execute(query)
+
+    produto = cursor.fetchone()
+
+    return f"""ID: {produto[0]} | Nome: {produto[1]} | Fabricante: {produto[2]} | Estoque: {produto[3]} | Valor: R${produto[4]:.2f}"""

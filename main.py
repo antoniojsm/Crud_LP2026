@@ -1,9 +1,10 @@
 from db.database import initDatabase
 from services.create import cadastrar
-from services.read import displayProd
+from services.read import displayProd, displayID
 from services.delete import delete 
 from services.update import update
-from menu.exibicao import menu
+from util.exibicao import menu
+from util.limpar import limpa
 
 # Exibição de menu no terminal
 def inicio():
@@ -13,6 +14,7 @@ def inicio():
 initDatabase() #inicialização do banco de dados
 
 while True:
+    limpa()
     inicio() #chamada do menu
 
     #validação do input do usuario
@@ -26,6 +28,7 @@ while True:
 
     match(opc):
         case 1: # cadastrar
+            limpa()
             menu("Cadastrar produto", "Cadastre produtos no sistema, todos os campos são obrigatorios!")
 
             produto = {"nome": str, "fabricante": str, "estoque": int, "valor": float}
@@ -43,6 +46,7 @@ while True:
             cadastrar(produto)       
 
         case 2: # Atualizar produto
+            limpa()
             menu("Atualizar produtos", "")
 
             displayProd() # mostra lista de itens cadastrados
@@ -54,6 +58,10 @@ while True:
 
             #Se estiver vazio o valor se mantém o valor antigo
             print("\nAlterar Registro\n>> Caso não deseje alterar algum valor\n já registrado deixe o campo [VAZIO]\n")
+
+            print(f"|   Produto Selecionado   |\n")
+            print(displayID(update_id), "\n")
+
             #solicita infomações que desejam ser alterada ao dicionario
             prod_info["nome"] = input("Nome > ")
             prod_info["fabricante"] = input("Fabricante > ")
@@ -82,6 +90,7 @@ while True:
             print("\n>> Produto atualizado com sucesso!")
 
         case 3: # Exibir produto
+            limpa()
             menu("Listagem de Produtos", "")
 
             displayProd() # mostra lista de itens cadastrados
@@ -93,6 +102,7 @@ while True:
                     break
 
         case 4: # Excluir produto
+            limpa()
             menu("Excluir produtos", "")
 
             displayProd() # mostra lista de itens cadastrados
