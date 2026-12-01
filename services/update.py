@@ -1,9 +1,6 @@
-import sqlite3
+from db.database import execSQL
 
 def update(id:int, info:dict):
-    connect = sqlite3.connect("./db/database.db")
-    cursor = connect.cursor()
-
     # usa if ternario para adicionar no comando caso exista algo inserido no campo
     sql_nome = f"'{info["nome"]}'" if info['nome'] != "" else "nome"
     sql_fabri = f"'{info['fabricante']}'" if info["fabricante"] != "" else "fabricante"
@@ -15,7 +12,5 @@ def update(id:int, info:dict):
         SET nome = {sql_nome}, fabricante = {sql_fabri}, estoque = {sql_estoque}, valor = {sql_valor}
         WHERE id = {id}
     """
-    cursor.execute(sql_update)
 
-    connect.commit()
-    connect.close()
+    execSQL(sql_update)
