@@ -19,6 +19,7 @@ while True:
 
     #validação do input do usuario
     while True:
+        print("[Insira uma opção numerica]")
         opc = int(input("\nInsira uma opção > "))
 
         if 1 <= opc <= 5:
@@ -71,7 +72,7 @@ while True:
 
             displayProd() # mostra lista de itens cadastrados
 
-            update_id = int(input("\nQual produto deseja alterar > "))
+            update_id = int(input("\nInsira o ID do produto > "))
 
             #dicionario que recebe os dados
             prod_info = {"nome": "", "fabricante": "", "estoque": "", "valor": ""}
