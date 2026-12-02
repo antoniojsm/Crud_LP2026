@@ -3,6 +3,7 @@ from services.create import cadastrar
 from services.read import displayProd, displayID
 from services.delete import delete 
 from services.update import update
+from services.validacao import valid_float, valid_int, valid_str_vazia
 from util.exibicao import menu
 from util.limpar import limpa
 
@@ -19,8 +20,8 @@ while True:
 
     #validação do input do usuario
     while True:
-        print("[Insira uma opção numerica]")
-        opc = int(input("\nInsira uma opção > "))
+        print("\n[Insira uma opção numerica]")
+        opc = valid_int("Selecione uma opção > ")
 
         if 1 <= opc <= 5:
             break
@@ -37,32 +38,13 @@ while True:
             # passa pelos itens para realizar o input com tipo correto
             for chave, tipo in produto.items():
                 if tipo is float:
-                    while(True):
-                        entrada = input("Insira o valor: ")
-
-                        try:
-                            produto[chave] = float(entrada.replace(",", "."))
-                            break
-                        except ValueError:
-                            print(">> [ERRO] Insira um valor valido!")
+                    produto[chave] = valid_float(f"Insira o {chave} > ")
 
                 elif tipo is int:
-                    while(True):                        
-                        entrada = input("Quant. Estoque > ")
-                        try:
-                            produto[chave] = int(entrada)
-                            break
-                        except ValueError:
-                            print(">> [ERRO] Insira um valor valido!")
+                    produto[chave] = valid_int(f"Insira o {chave} > ")
 
                 else:
-                    while(True):
-                        produto[chave] = input(f"Insira o {chave} > ")
-
-                        if produto[chave] != "":
-                            break
-                        else:
-                            print(">> [ERRO] Insira um valor valido!")
+                    produto[chave] = valid_str_vazia(f"Insira o {chave} > ")
 
             cadastrar(produto)       
 
