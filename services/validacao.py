@@ -3,8 +3,14 @@ def valid_int(descricao:str):
         inp = input(descricao)
         
         try:
-            result = int(inp)
-            break
+            valor = int(inp)
+
+            if valor > 0:
+                result = valor
+                break
+            else:
+                print("\n[ERRO] Insira um valor positivo")
+
         except ValueError:
             print("\n[ERRO] Insira um valor valido!")
 
@@ -15,10 +21,14 @@ def valid_float(descricao:str):
         inp = input(descricao)
         
         try:
-            result = float(inp.replace(",", "."))
-            break
+            valor = float(inp.replace(",", "."))
+            if valor >= 0:
+                result = valor
+                break
+            else:
+                print("\n[ERRO] Insira um valor positivo")
         except ValueError:
-            print("\n[ERRO] Insira um valor valido!")
+            print("\n[ERRO] Insira um valor valido positivo!")
     
     return result
 
